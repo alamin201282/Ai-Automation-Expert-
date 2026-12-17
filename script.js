@@ -453,21 +453,23 @@ function initLiveWorkflowCanvas() {
         ctx.fillText(iconGlyph, node.cx, node.cy + 0.5);
       }
 
-      // Title + sub-label cleanly beneath the tile (except Hub which displays title inside)
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      if (node.kind !== 'hub') {
-        ctx.font = width < 768 ? '600 9.5px "Plus Jakarta Sans", sans-serif' : '600 10.5px "Plus Jakarta Sans", sans-serif';
-        ctx.fillStyle = isActive ? '#f8fafc' : 'rgba(226, 232, 240, 0.8)';
-        ctx.fillText(node.label, node.cx, y + node.h + 7);
+      // Title + sub-label cleanly beneath the tile (skip text clutter on narrow mobile viewports)
+      if (width >= 640) {
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        if (node.kind !== 'hub') {
+          ctx.font = width < 768 ? '600 9.5px "Plus Jakarta Sans", sans-serif' : '600 10.5px "Plus Jakarta Sans", sans-serif';
+          ctx.fillStyle = isActive ? '#f8fafc' : 'rgba(226, 232, 240, 0.8)';
+          ctx.fillText(node.label, node.cx, y + node.h + 7);
 
-        ctx.font = '500 8.5px "JetBrains Mono", monospace';
-        ctx.fillStyle = state?.status === 'done' ? '#34d399' : isActive ? activeColor : 'rgba(148, 163, 184, 0.65)';
-        ctx.fillText(state?.status === 'executing' ? 'executing' : node.sub, node.cx, y + node.h + 20);
-      } else {
-        ctx.font = '500 8.5px "JetBrains Mono", monospace';
-        ctx.fillStyle = state?.status === 'executing' ? '#22d3ee' : 'rgba(148, 163, 184, 0.68)';
-        ctx.fillText(state?.status === 'executing' ? 'reasoning...' : node.sub, node.cx, y + node.h + 7);
+          ctx.font = '500 8.5px "JetBrains Mono", monospace';
+          ctx.fillStyle = state?.status === 'done' ? '#34d399' : isActive ? activeColor : 'rgba(148, 163, 184, 0.65)';
+          ctx.fillText(state?.status === 'executing' ? 'executing' : node.sub, node.cx, y + node.h + 20);
+        } else {
+          ctx.font = '500 8.5px "JetBrains Mono", monospace';
+          ctx.fillStyle = state?.status === 'executing' ? '#22d3ee' : 'rgba(148, 163, 184, 0.68)';
+          ctx.fillText(state?.status === 'executing' ? 'reasoning...' : node.sub, node.cx, y + node.h + 7);
+        }
       }
 
       // Live spinning/check indicator at corner
@@ -849,8 +851,6 @@ function initWorkflowDemos() {
   panels.forEach((panel) => {
     const demoId = panel.getAttribute('data-demo-id') || 'demo-a';
     const logs = DEMO_LOGS[demoId] || DEMO_LOGS['demo-a'];
-    const runBtn = panel.querySelector('[data-action="run"]');
-    const replayBtn = panel.querySelector('[data-action="replay"]');
     const statusEl = panel.querySelector('[data-role="status"]');
     const canvasStateEl = panel.querySelector('[data-role="canvas-state"]');
     const progressTrack = panel.querySelector('[role="progressbar"]');
@@ -869,7 +869,6 @@ function initWorkflowDemos() {
     let rafIds = [];
     let isRunning = false;
     let isInView = false;
-    let userPaused = false;
     let loopCount = 0;
     let wireRecords = [];
     let subWireRecords = [];
@@ -1194,12 +1193,6 @@ function initWorkflowDemos() {
       rafIds = [];
     };
 
-    const updateToggleButton = () => {
-      if (!runBtn) return;
-      runBtn.textContent = userPaused ? 'Resume' : 'Pause';
-      runBtn.setAttribute('aria-pressed', String(userPaused));
-    };
-
     const resetVisualState = () => {
       panel.classList.remove('is-running', 'is-completed', 'is-paused');
       if (progressFill) progressFill.style.width = '0%';
@@ -1232,20 +1225,8 @@ function initWorkflowDemos() {
       if (logEl) logEl.textContent = 'Workflow paused while off-screen — scroll back into view to resume automatically.';
     };
 
-    const pauseByUser = () => {
-      userPaused = true;
-      clearAnimations();
-      isRunning = false;
-      panel.classList.remove('is-running', 'is-completed');
-      panel.classList.add('is-paused');
-      updateToggleButton();
-      if (statusEl) statusEl.textContent = 'Paused by user';
-      if (canvasStateEl) canvasStateEl.textContent = 'Canvas Paused';
-      if (logEl) logEl.textContent = 'Simulation paused. Click "Resume" or "Replay" to continue auto-looping.';
-    };
-
     const runStep = (index) => {
-      if (!isInView || userPaused || document.hidden) return;
+      if (!isInView || document.hidden) return;
       const node = nodes[index];
       if (!node) return;
 
@@ -1274,7 +1255,7 @@ function initWorkflowDemos() {
       }
 
       const finishNodeTimer = window.setTimeout(() => {
-        if (!isInView || userPaused || document.hidden) return;
+        if (!isInView || document.hidden) return;
         node.classList.remove('is-active');
         node.classList.add('is-done');
         if (node.classList.contains('n8n-hub-node')) {
@@ -1292,19 +1273,19 @@ function initWorkflowDemos() {
 
         if (index < nodes.length - 1) {
           animateWirePacket(index, wireDuration, () => {
-            if (!isInView || userPaused || document.hidden) return;
+            if (!isInView || document.hidden) return;
             runStep(index + 1);
           });
         } else {
           loopCount += 1;
           panel.classList.remove('is-running');
           panel.classList.add('is-completed');
-          if (statusEl) statusEl.textContent = `Completed · Cycle #${loopCount} (Looping)`;
+          if (statusEl) statusEl.textContent = `Completed · Cycle #${loopCount}`;
           if (canvasStateEl) canvasStateEl.textContent = 'Execution Succeeded · Looping';
 
           const holdMs = reducedMotionQuery.matches ? 1500 : 1050;
           const nextCycleTimer = window.setTimeout(() => {
-            if (isInView && !userPaused && !document.hidden) {
+            if (isInView && !document.hidden) {
               startDemo(true);
             } else {
               isRunning = false;
@@ -1323,7 +1304,6 @@ function initWorkflowDemos() {
       layoutWires();
       isRunning = true;
       panel.classList.add('is-running');
-      updateToggleButton();
       if (statusEl) {
         statusEl.textContent = loopCount > 0 ? `Auto-looping · Cycle #${loopCount + 1}` : 'Auto-looping (Live)';
       }
@@ -1332,7 +1312,7 @@ function initWorkflowDemos() {
       }
 
       const startTimer = window.setTimeout(() => {
-        if (!isInView || userPaused || document.hidden) {
+        if (!isInView || document.hidden) {
           isRunning = false;
           return;
         }
@@ -1343,21 +1323,21 @@ function initWorkflowDemos() {
 
     const computeInViewport = () => {
       const rect = panel.getBoundingClientRect();
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      return rect.height > 0 && rect.bottom > 12 && rect.top < vh - 12;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      return rect.height > 0 && rect.bottom > 4 && rect.top < vh - 4;
     };
 
     const syncVisibility = (visible) => {
       const activeVisible = Boolean(visible) && !document.hidden;
       if (activeVisible === isInView) {
-        if (activeVisible && !isRunning && !userPaused) {
+        if (activeVisible && !isRunning) {
           startDemo(false);
         }
         return;
       }
       isInView = activeVisible;
       if (isInView) {
-        if (!userPaused && !isRunning) {
+        if (!isRunning) {
           startDemo(false);
         }
       } else {
@@ -1365,65 +1345,62 @@ function initWorkflowDemos() {
       }
     };
 
-    runBtn?.addEventListener('click', () => {
-      if (userPaused) {
-        userPaused = false;
-        updateToggleButton();
-        isInView = computeInViewport();
-        if (isInView) {
-          startDemo(false);
-        }
-      } else {
-        pauseByUser();
-      }
-    });
-
-    replayBtn?.addEventListener('click', () => {
-      userPaused = false;
-      updateToggleButton();
-      isInView = computeInViewport();
-      if (isInView) {
-        startDemo(false);
-      }
-    });
+    let scrollCheckQueued = false;
+    const scheduleVisibilityCheck = () => {
+      if (scrollCheckQueued) return;
+      scrollCheckQueued = true;
+      window.requestAnimationFrame(() => {
+        scrollCheckQueued = false;
+        syncVisibility(computeInViewport());
+      });
+    };
 
     layoutWires(true);
-    updateToggleButton();
 
     if ('IntersectionObserver' in window) {
       const panelObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.target === panel) {
-              syncVisibility(entry.isIntersecting);
+              syncVisibility(entry.isIntersecting || computeInViewport());
             }
           });
         },
-        { threshold: 0.03 }
+        { threshold: 0 }
       );
       panelObserver.observe(panel);
-    } else {
-      window.addEventListener('scroll', () => syncVisibility(computeInViewport()), { passive: true });
     }
 
+    // Always also bind scroll/touch/pageshow checks for mobile WebViews & iframes
+    window.addEventListener('scroll', scheduleVisibilityCheck, { passive: true });
+    window.addEventListener('touchmove', scheduleVisibilityCheck, { passive: true });
+    window.addEventListener('resize', scheduleVisibilityCheck, { passive: true });
+    window.addEventListener('pageshow', scheduleVisibilityCheck);
+    window.addEventListener('focus', scheduleVisibilityCheck);
     document.addEventListener('visibilitychange', () => {
       syncVisibility(computeInViewport());
     });
 
-    // Trigger immediately if already visible on initial load
-    window.requestAnimationFrame(() => {
-      syncVisibility(computeInViewport());
-    });
+    // Trigger immediately on load and after mobile font/layout settle
+    scheduleVisibilityCheck();
+    window.setTimeout(scheduleVisibilityCheck, 200);
+    window.setTimeout(scheduleVisibilityCheck, 700);
 
     if (typeof ResizeObserver === 'function' && viewportEl) {
-      const ro = new ResizeObserver(() => layoutWires(false));
+      const ro = new ResizeObserver(() => {
+        layoutWires(false);
+        scheduleVisibilityCheck();
+      });
       ro.observe(viewportEl);
     } else {
       window.addEventListener('resize', () => layoutWires(false));
     }
 
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => layoutWires(true)).catch(() => {});
+      document.fonts.ready.then(() => {
+        layoutWires(true);
+        scheduleVisibilityCheck();
+      }).catch(() => {});
     }
   });
 }
