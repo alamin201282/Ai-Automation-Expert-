@@ -77,6 +77,11 @@ a {
   text-decoration: none;
 }
 
+a,
+button {
+  touch-action: manipulation;
+}
+
 button,
 input {
   font-family: inherit;
@@ -2081,8 +2086,12 @@ input {
   }
 
   .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .profile-frame-card {
+    max-width: 340px;
   }
 
   .problems-grid {
@@ -2095,25 +2104,94 @@ input {
     padding: 0 16px;
   }
 
+  .site-header {
+    min-height: 60px;
+  }
+
+  .header-inner {
+    height: 60px;
+    gap: 16px;
+  }
+
   .section-header {
-    padding: 14px 16px;
-    margin-left: -16px;
+    margin-left: 0;
+    margin-bottom: 26px;
+    padding: 16px 18px;
+    background: rgba(6, 9, 17, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+  }
+
+  .section-title {
+    font-size: clamp(1.5rem, 6.2vw, 1.85rem);
+    margin-bottom: 10px;
+  }
+
+  .section-subtitle {
+    font-size: 0.94rem;
   }
 
   .section-block {
-    padding: 60px 0;
+    padding: 48px 0;
   }
 
   .hero-section {
-    padding: 40px 0 60px;
+    padding: 24px 0 44px;
+  }
+
+  .hero-grid {
+    gap: 22px;
   }
 
   .hero-copy-col {
-    padding: 24px 20px;
+    padding: 20px 18px;
+    border-radius: 16px;
+  }
+
+  .availability-line {
+    font-size: 0.8rem;
+    margin-bottom: 12px;
+  }
+
+  .hero-headline {
+    font-size: clamp(1.68rem, 7.2vw, 2.15rem);
+    line-height: 1.18;
+    margin-bottom: 12px;
+  }
+
+  .hero-supporting {
+    font-size: 0.94rem;
+    line-height: 1.62;
+    margin-bottom: 18px;
+  }
+
+  .hero-cta-row {
+    gap: 10px;
+    margin-bottom: 16px;
   }
 
   .hero-cta-row .btn {
-    width: 100%;
+    flex: 1 1 140px;
+    padding: 11px 14px;
+    font-size: 0.88rem;
+  }
+
+  .hero-identity-strip {
+    font-size: 0.8rem;
+    padding-top: 14px;
+    row-gap: 4px;
+  }
+
+  .profile-frame-card {
+    max-width: 310px;
+    padding: 12px;
+  }
+
+  .profile-photo-box {
+    aspect-ratio: 1 / 1;
+  }
+
+  .profile-caption {
+    padding-top: 10px;
   }
 
   .problems-grid,
@@ -2122,18 +2200,78 @@ input {
   .tech-grid,
   .process-grid,
   .contact-cards-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .problem-card,
+  .service-card,
+  .process-step,
+  .contact-card {
+    padding: 18px;
+  }
+
+  .problem-resolution-panel {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .resolution-actions {
+    width: 100%;
+  }
+
+  .resolution-actions .btn {
+    flex: 1 1 140px;
   }
 
   .demo-panel {
-    padding: 20px 14px;
+    padding: 18px 14px;
+  }
+
+  .demo-panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .demo-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .demo-status-text {
+    grid-column: 1 / -1;
+    margin-right: 0;
+    font-size: 0.78rem;
+  }
+
+  .demo-controls .btn {
+    width: 100%;
+  }
+
+  .demo-progress-row {
+    gap: 10px;
+    margin-bottom: 16px;
   }
 
   .demo-nodes-flow {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 18px;
-    row-gap: 40px;
-    padding: 24px 16px;
+    column-gap: 14px;
+    row-gap: 38px;
+    padding: 22px 12px;
+  }
+
+  .n8n-hub-tile {
+    min-width: 172px;
+    padding: 0 14px 6px;
+  }
+
+  .n8n-sub-ports {
+    left: 14px;
+    right: 14px;
   }
 
   .n8n-subnodes-row {
@@ -2150,8 +2288,46 @@ input {
     padding: 8px 10px;
   }
 
+  .demo-telemetry-bar {
+    font-size: 0.76rem;
+    padding: 10px 12px;
+  }
+
   .contact-banner {
-    padding: 24px 20px;
+    padding: 22px 18px;
+    gap: 16px;
+  }
+
+  .contact-banner .btn {
+    width: 100%;
+  }
+
+  .site-footer {
+    padding: 24px 0 82px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .footer-links {
+    gap: 14px;
+  }
+
+  .modal-backdrop {
+    padding: 14px;
+  }
+
+  .modal-dialog {
+    padding: 20px;
+    max-height: calc(100dvh - 28px);
+    overflow-y: auto;
+  }
+
+  .modal-footer .btn {
+    flex: 1 1 130px;
   }
 
   .chatbot-widget {
@@ -2159,11 +2335,22 @@ input {
     bottom: 12px;
   }
 
+  .chatbot-launcher {
+    padding: 10px 14px;
+    min-height: 42px;
+    font-size: 0.82rem;
+    gap: 8px;
+  }
+
   .chatbot-drawer {
     right: 12px;
-    bottom: 72px;
+    bottom: 64px;
     width: calc(100vw - 24px);
-    max-height: calc(100vh - 96px);
+    max-height: calc(100dvh - 82px);
+  }
+
+  .chatbot-input {
+    font-size: 16px;
   }
 }
 

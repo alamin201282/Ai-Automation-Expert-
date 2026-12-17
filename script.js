@@ -587,14 +587,22 @@ function initProfileImageGuard() {
   const fallback = document.getElementById('profile-fallback');
   if (!img || !fallback) return;
 
-  const showFallback = () => {
+  let triedFallbackSrc = false;
+
+  const handleError = () => {
+    const fallbackSrc = img.getAttribute('data-fallback-src');
+    if (!triedFallbackSrc && fallbackSrc && img.getAttribute('src') !== fallbackSrc) {
+      triedFallbackSrc = true;
+      img.src = fallbackSrc;
+      return;
+    }
     img.hidden = true;
     fallback.hidden = false;
   };
 
-  img.addEventListener('error', showFallback);
+  img.addEventListener('error', handleError);
   if (img.complete && img.naturalWidth === 0) {
-    showFallback();
+    handleError();
   }
 }
 

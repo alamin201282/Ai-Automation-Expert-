@@ -133,6 +133,8 @@ async function createApp() {
     }
   });
 
+  app.use('/web', express.static(path.resolve(__dirname, 'web')));
+
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
       server: { middlewareMode: true },
