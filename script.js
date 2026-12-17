@@ -868,6 +868,9 @@ function initWorkflowDemos() {
     let timerIds = [];
     let rafIds = [];
     let isRunning = false;
+    let isInView = false;
+    let userPaused = false;
+    let loopCount = 0;
     let wireRecords = [];
     let subWireRecords = [];
     let wireStates = new Array(Math.max(0, nodes.length - 1)).fill('idle');
@@ -1191,16 +1194,17 @@ function initWorkflowDemos() {
       rafIds = [];
     };
 
-    const resetDemo = () => {
-      clearAnimations();
-      isRunning = false;
-      panel.classList.remove('is-running', 'is-completed');
-      if (statusEl) statusEl.textContent = 'Ready to run';
-      if (canvasStateEl) canvasStateEl.textContent = 'Canvas Standby';
+    const updateToggleButton = () => {
+      if (!runBtn) return;
+      runBtn.textContent = userPaused ? 'Resume' : 'Pause';
+      runBtn.setAttribute('aria-pressed', String(userPaused));
+    };
+
+    const resetVisualState = () => {
+      panel.classList.remove('is-running', 'is-completed', 'is-paused');
       if (progressFill) progressFill.style.width = '0%';
       if (progressTrack) progressTrack.setAttribute('aria-valuenow', '0');
       if (progressLabel) progressLabel.textContent = `0 / ${nodes.length} steps · 0%`;
-      if (logEl) logEl.textContent = 'Simulation reset. Click "Run Workflow" to start.';
 
       nodes.forEach((node) => {
         node.classList.remove('is-active', 'is-done');
@@ -1218,7 +1222,30 @@ function initWorkflowDemos() {
       }
     };
 
+    const pauseForOutOfView = () => {
+      clearAnimations();
+      isRunning = false;
+      resetVisualState();
+      panel.classList.add('is-paused');
+      if (statusEl) statusEl.textContent = 'Paused (Off-screen)';
+      if (canvasStateEl) canvasStateEl.textContent = 'Paused · Scroll into view';
+      if (logEl) logEl.textContent = 'Workflow paused while off-screen — scroll back into view to resume automatically.';
+    };
+
+    const pauseByUser = () => {
+      userPaused = true;
+      clearAnimations();
+      isRunning = false;
+      panel.classList.remove('is-running', 'is-completed');
+      panel.classList.add('is-paused');
+      updateToggleButton();
+      if (statusEl) statusEl.textContent = 'Paused by user';
+      if (canvasStateEl) canvasStateEl.textContent = 'Canvas Paused';
+      if (logEl) logEl.textContent = 'Simulation paused. Click "Resume" or "Replay" to continue auto-looping.';
+    };
+
     const runStep = (index) => {
+      if (!isInView || userPaused || document.hidden) return;
       const node = nodes[index];
       if (!node) return;
 
@@ -1239,14 +1266,15 @@ function initWorkflowDemos() {
         logEl.textContent = logs[index];
       }
 
-      const nodeDuration = reducedMotionQuery.matches ? 120 : node.classList.contains('n8n-hub-node') ? 540 : 400;
-      const wireDuration = reducedMotionQuery.matches ? 40 : 320;
+      const nodeDuration = reducedMotionQuery.matches ? 180 : node.classList.contains('n8n-hub-node') ? 540 : 400;
+      const wireDuration = reducedMotionQuery.matches ? 70 : 320;
 
       if (node.classList.contains('n8n-hub-node')) {
         animateSubNodesDuringHubStep(nodeDuration);
       }
 
       const finishNodeTimer = window.setTimeout(() => {
+        if (!isInView || userPaused || document.hidden) return;
         node.classList.remove('is-active');
         node.classList.add('is-done');
         if (node.classList.contains('n8n-hub-node')) {
@@ -1264,41 +1292,128 @@ function initWorkflowDemos() {
 
         if (index < nodes.length - 1) {
           animateWirePacket(index, wireDuration, () => {
+            if (!isInView || userPaused || document.hidden) return;
             runStep(index + 1);
           });
         } else {
+          loopCount += 1;
           panel.classList.remove('is-running');
           panel.classList.add('is-completed');
-          if (statusEl) statusEl.textContent = 'Completed (Simulation)';
-          if (canvasStateEl) canvasStateEl.textContent = 'Execution Succeeded · 6 Nodes';
-          isRunning = false;
+          if (statusEl) statusEl.textContent = `Completed · Cycle #${loopCount} (Looping)`;
+          if (canvasStateEl) canvasStateEl.textContent = 'Execution Succeeded · Looping';
+
+          const holdMs = reducedMotionQuery.matches ? 1500 : 1050;
+          const nextCycleTimer = window.setTimeout(() => {
+            if (isInView && !userPaused && !document.hidden) {
+              startDemo(true);
+            } else {
+              isRunning = false;
+            }
+          }, holdMs);
+          timerIds.push(nextCycleTimer);
         }
       }, nodeDuration);
 
       timerIds.push(finishNodeTimer);
     };
 
-    const startDemo = () => {
-      resetDemo();
+    const startDemo = (isAutoLoop = false) => {
+      clearAnimations();
+      resetVisualState();
       layoutWires();
       isRunning = true;
       panel.classList.add('is-running');
-      if (statusEl) statusEl.textContent = 'Running simulation...';
-      if (canvasStateEl) canvasStateEl.textContent = 'Triggering Workflow...';
-      runStep(0);
+      updateToggleButton();
+      if (statusEl) {
+        statusEl.textContent = loopCount > 0 ? `Auto-looping · Cycle #${loopCount + 1}` : 'Auto-looping (Live)';
+      }
+      if (canvasStateEl) {
+        canvasStateEl.textContent = isAutoLoop ? 'Starting Next Cycle...' : 'Triggering Workflow...';
+      }
+
+      const startTimer = window.setTimeout(() => {
+        if (!isInView || userPaused || document.hidden) {
+          isRunning = false;
+          return;
+        }
+        runStep(0);
+      }, 60);
+      timerIds.push(startTimer);
+    };
+
+    const computeInViewport = () => {
+      const rect = panel.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      return rect.height > 0 && rect.bottom > 12 && rect.top < vh - 12;
+    };
+
+    const syncVisibility = (visible) => {
+      const activeVisible = Boolean(visible) && !document.hidden;
+      if (activeVisible === isInView) {
+        if (activeVisible && !isRunning && !userPaused) {
+          startDemo(false);
+        }
+        return;
+      }
+      isInView = activeVisible;
+      if (isInView) {
+        if (!userPaused && !isRunning) {
+          startDemo(false);
+        }
+      } else {
+        pauseForOutOfView();
+      }
     };
 
     runBtn?.addEventListener('click', () => {
-      if (!isRunning) {
-        startDemo();
+      if (userPaused) {
+        userPaused = false;
+        updateToggleButton();
+        isInView = computeInViewport();
+        if (isInView) {
+          startDemo(false);
+        }
+      } else {
+        pauseByUser();
       }
     });
 
     replayBtn?.addEventListener('click', () => {
-      startDemo();
+      userPaused = false;
+      updateToggleButton();
+      isInView = computeInViewport();
+      if (isInView) {
+        startDemo(false);
+      }
     });
 
     layoutWires(true);
+    updateToggleButton();
+
+    if ('IntersectionObserver' in window) {
+      const panelObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.target === panel) {
+              syncVisibility(entry.isIntersecting);
+            }
+          });
+        },
+        { threshold: 0.03 }
+      );
+      panelObserver.observe(panel);
+    } else {
+      window.addEventListener('scroll', () => syncVisibility(computeInViewport()), { passive: true });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      syncVisibility(computeInViewport());
+    });
+
+    // Trigger immediately if already visible on initial load
+    window.requestAnimationFrame(() => {
+      syncVisibility(computeInViewport());
+    });
 
     if (typeof ResizeObserver === 'function' && viewportEl) {
       const ro = new ResizeObserver(() => layoutWires(false));

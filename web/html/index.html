@@ -39,10 +39,10 @@
 
         <nav class="desktop-nav" aria-label="Primary navigation">
           <a href="#home" class="nav-link">Home</a>
+          <a href="#workflow" class="nav-link">Workflow</a>
           <a href="#about" class="nav-link">About</a>
           <a href="#services" class="nav-link">Services</a>
           <a href="#solutions" class="nav-link">Solutions</a>
-          <a href="#workflow" class="nav-link">Workflow</a>
           <a href="#contact" class="nav-link">Contact</a>
         </nav>
 
@@ -68,10 +68,10 @@
       <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" hidden>
         <div class="container mobile-nav-inner">
           <a href="#home" class="mobile-nav-link">Home</a>
+          <a href="#workflow" class="mobile-nav-link">Workflow</a>
           <a href="#about" class="mobile-nav-link">About</a>
           <a href="#services" class="mobile-nav-link">Services</a>
           <a href="#solutions" class="mobile-nav-link">Solutions</a>
-          <a href="#workflow" class="mobile-nav-link">Workflow</a>
           <a href="#contact" class="mobile-nav-link">Contact</a>
           <a href="#contact" class="btn btn-primary mobile-hire-btn">Hire Me</a>
         </div>
@@ -136,11 +136,533 @@
         </div>
       </section>
 
-      <!-- 2. Business Problems I Solve -->
+      <!-- 2. Interactive Automation Workflow Demos (Directly below Profile) -->
+      <section id="workflow" class="section-block workflow-section">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">01. Interactive Workflow Simulations</p>
+            <h2 class="section-title">See How Automation Actually Works.</h2>
+            <p class="section-subtitle">
+              Interactive n8n-style workflow canvas simulations that run automatically in a continuous loop while in view—showing triggers, AI agents with model/memory/tool sub-nodes, and business apps executing step by step. These are visual demonstrations, not live client connections.
+            </p>
+          </div>
+
+          <div class="demos-stack">
+            <!-- DEMO A -->
+            <article class="demo-panel" data-demo-id="demo-a">
+              <div class="demo-panel-header">
+                <div class="demo-heading-group">
+                  <p class="demo-kicker">Demo A · Support Pipeline Simulation</p>
+                  <h3 class="demo-title">AI Customer Support</h3>
+                </div>
+                <div class="demo-controls">
+                  <span class="demo-status-text" data-role="status">Auto-runs on view</span>
+                  <button type="button" class="btn btn-primary btn-sm" data-action="run">Pause</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-action="replay">Replay</button>
+                </div>
+              </div>
+
+              <div class="demo-progress-row">
+                <div class="demo-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Demo A AI Customer Support progress">
+                  <div class="demo-progress-fill" data-role="progress-fill"></div>
+                </div>
+                <span class="demo-progress-label" data-role="progress-label">0 / 6 steps · 0%</span>
+              </div>
+
+              <div class="n8n-canvas-stage">
+                <div class="n8n-canvas-bar">
+                  <span class="n8n-canvas-label">n8n Workflow Canvas Simulation · Trigger → AI Agent Sub-Nodes → Delivery</span>
+                  <span class="n8n-canvas-exec-state" data-role="canvas-state">Waiting for view</span>
+                </div>
+
+                <div class="n8n-canvas-viewport" data-role="canvas-viewport">
+                  <svg class="n8n-wires-svg" data-role="wires-svg" aria-hidden="true"></svg>
+
+                  <div class="demo-nodes-flow" data-role="nodes-flow">
+                    <div class="flow-node n8n-node n8n-sq-node is-trigger" data-step="0" data-node-kind="trigger">
+                      <div class="n8n-tile">
+                        <span class="n8n-trigger-bolt" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        </span>
+                        <span class="n8n-exec-ring" aria-hidden="true"></span>
+                        <span class="n8n-node-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </span>
+                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
+                      </div>
+                      <div class="n8n-caption">
+                        <span class="node-name">Customer Message</span>
+                        <span class="n8n-node-sub">chat trigger</span>
+                        <span class="node-state" data-role="node-state">Idle</span>
+                      </div>
+                    </div>
+
+                    <div class="flow-node n8n-node n8n-sq-node" data-step="1" data-node-kind="webhook">
+                      <div class="n8n-tile">
+                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
+                        <span class="n8n-exec-ring" aria-hidden="true"></span>
+                        <span class="n8n-node-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        </span>
+                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
+                      </div>
+                      <div class="n8n-caption">
+                        <span class="node-name">WhatsApp Trigger</span>
+                        <span class="n8n-node-sub">POST · webhook</span>
+                        <span class="node-state" data-role="node-state">Idle</span>
+                      </div>
+                    </div>
+
+                    <div class="flow-node n8n-node n8n-hub-node" data-step="2" data-node-kind="ai">
+                      <div class="n8n-hub-tile">
+                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
+                        <span class="n8n-exec-ring" aria-hidden="true"></span>
+                        <span class="n8n-node-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M9 2v2M9 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>
+                        </span>
+                        <span class="node-name">AI Agent</span>
+                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
+                        <div class="n8n-sub-ports" aria-hidden="true">
+                          <span class="n8n-sub-port" data-sub-port="0"><span class="n8n-sub-port-lbl">Chat Model*</span></span>
+                          <span class="n8n-sub-port" data-sub-port="1"><span class="n8n-sub-port-lbl">Memory</span></span>
+                          <span class="n8n-sub-port" data-sub-port="2"><span class="n8n-sub-port-lbl">Tool*</span></span>
+                        </div>
+                      </div>
+                      <div class="n8n-caption">
+                        <span class="n8n-node-sub">agent · tools</span>
+                        <span class="node-state" data-role="node-state">Idle</span>
+                      </div>
+                    </div>
+
+                    <div class="flow-node n8n-node n8n-sq-node" data-step="3" data-node-kind="ai">
+                      <div class="n8n-tile">
+                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
+                        <span class="n8n-exec-ring" aria-hidden="true"></span>
+                        <span class="n8n-node-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        </span>
+                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
+                      </div>
+                      <div class="n8n-caption">
+                        <span class="node-name">Understand Intent</span>
+                        <span class="n8n-node-sub">router · intent</span>
+                        <span class="node-state" data-role="node-state">Idle</span>
+                      </div>
+                    </div>
+
+                    <div class="flow-node n8n-node n8n-sq-node" data-step="4" data-node-kind="app">
+                      <div class="n8n-tile">
+                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
+                        <span class="n8n-exec-ring" aria-hidden="true"></span>
+                        <span class="n8n-node-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                        </span>
+                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
+                      </div>
+                      <div class="n8n-caption">
+                        <span class="node-name">Generate Response</span>
+                        <span class="n8n-node-sub">draft reply</span>
+                        <span class="node-state" data-role="node-state">Idle</span>
+                      </div>
+                    </div>
+
+                    <div class="flow-node n8n-node n8n-sq-node" data-step="5" data-node-kind="done">
+                      <div class="n8n-tile">
+                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
+                        <span class="n8n-exec-ring" aria-hidden="true"></span>
+                        <span class="n8n-node-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                        </span>
+                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
+                      </div>
+                      <div class="n8n-caption">
+                        <span class="node-name">Customer Reply</span>
+                        <span class="n8n-node-sub">send message</span>
+                        <span class="node-state" data-role="node-state">Idle</span>
+                      </div>
+                    </div>
+
+                    <div class="n8n-subnodes-row" data-role="subnodes-row">
+                      <div class="n8n-circle-node" data-sub-node="0">
+                        <div class="n8n-circle-tile">
+                          <span class="n8n-circle-port" aria-hidden="true"></span>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                        </div>
+                        <span class="n8n-circle-name">OpenAI / Gemini</span>
+                        <span class="n8n-circle-sub">Model</span>
+                      </div>
+                      <div class="n8n-circle-node" data-sub-node="1">
+                        <div class="n8n-circle-tile">
+                          <span class="n8n-circle-port" aria-hidden="true"></span>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+                        </div>
+                        <span class="n8n-circle-name">Memory</span>
+                        <span class="n8n-circle-sub">Session</span>
+                      </div>
+                      <div class="n8n-circle-node" data-sub-node="2">
+                        <div class="n8n-circle-tile">
+                          <span class="n8n-circle-port" aria-hidden="true"></span>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+                        </div>
+                        <span class="n8n-circle-name">FAQ Knowledge</span>
+                        <span class="n8n-circle-sub">Tool</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demo-telemetry-bar" data-role="log" aria-live="polite">
+                Runs continuously while visible — simulating an incoming WhatsApp customer question processed by an AI Agent.
+              </div>
+            </article>
+
+            <!-- DEMO B -->
+            <article class="demo-panel" data-demo-id="demo-b">
+              <div class="demo-panel-header">
+                <div class="demo-heading-group">
+                  <p class="demo-kicker">Demo B · Sales Intake Simulation</p>
+                  <h3 class="demo-title">Automated Lead Generation</h3>
+                </div>
+                <div class="demo-controls">
+                  <span class="demo-status-text" data-role="status">Auto-runs on view</span>
+                  <button type="button" class="btn btn-primary btn-sm" data-action="run">Pause</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-action="replay">Replay</button>
+                </div>
+              </div>
+
+              <div class="demo-progress-row">
+                <div class="demo-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Demo B Automated Lead Generation progress">
+                  <div class="demo-progress-fill" data-role="progress-fill"></div>
+                </div>
+                <span class="demo-progress-label" data-role="progress-label">0 / 6 steps · 0%</span>
+              </div>
+
+              <div class="n8n-canvas-stage">
+                <div class="n8n-canvas-bar">
+                  <span class="n8n-canvas-label">n8n Workflow Canvas Simulation · Form Trigger → AI Qualification → CRM</span>
+                  <span class="n8n-canvas-exec-state" data-role="canvas-state">Waiting for view</span>
+                </div>
+
+                <div class="n8n-canvas-viewport" data-role="canvas-viewport">
+                  <svg class="n8n-wires-svg" data-role="wires-svg" aria-hidden="true"></svg>
+
+                  <div class="demo-nodes-flow" data-role="nodes-flow">
+                    <div class="flow-node n8n-node n8n-sq-node is-trigger" data-step="0" data-node-kind="trigger">
+                      <div class="n8n-tile">
+                        <span class="n8n-trigger-bolt" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        </span>
+                        <span class="n8n-exec-ring" aria-hidden="true"></span>
+                        <span class="n8n-node-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg>
+                        </span>
+                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
+                      </div>
+                      <div class="n8n-caption">
+                        <span class="node-name">Website Form</span>
+                        <span class="n8n-node-sub">form trigger</span>
+                        <span class="node-state" data-role="node-state">Idle</span>
+                      </div>
+                    </div>
+
+                    <div class="flow-node n8n-node n8n-sq-node" data-step="1" data-node-kind="webhook">
+                      <div class="n8n-tile">
+                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
+                        <span class="n8n-exec-ring" aria-hidden="true"></span>
+                        <span class="n8n-node-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </span>
+                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
+                      </div>
+                      <div class="n8n-caption">
+                        <span class="node-name">Lead Captured</span>
+                        <span class="n8n-node-sub">manual · parse</span>
+                        <span class="node-state" data-role="node-state">Idle</span>
+                      </div>
+                    </div>
+
+                    <div class="flow-node n8n-node n8n-hub-node" data-step="2" data-node-kind="ai">
+                      <div class="n8n-hub-tile">
+                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
+                        <span class="n8n-exec-ring" aria-hidden="true"></span>
+                        <span class="n8n-node-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                        </span>
+                        <span class="node-name">AI Qualification</span>
+                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
+                        <div class="n8n-sub-ports" aria-hidden="true">
+                          <span class="n8n-sub-port" data-sub-port="0"><span class="n8n-sub-port-lbl">Chat Model*</span></span>
+                          <span class="n8n-sub-port" data-sub-port="1"><span class="n8n-sub-port-lbl">Memory</span></span>
+                          <span class="n8n-sub-port" data-sub-port="2"><span class="n8n-sub-port-lbl">Tool*</span></span>
+                        </div>
+                      </div>
+                      <div class="n8n-caption">
+                        <span class="n8n-node-sub">lead scoring</span>
+                        <span class="node-state" data-role="node-state">Idle</span>
+                      </div>
+                    </div>
+
+                    <div class="flow-node n8n-node n8n-sq-node" data-step="3" data-node-kind="app">
+                      <div class="n8n-tile">
+                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
+                        <span class="n8n-exec-ring" aria-hidden="true"></span>
+                        <span class="n8n-node-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+                        </span>
+                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
+                      </div>
+                      <div class="n8n-caption">
+                        <span class="node-name">Google Sheets</span>
+                        <span class="n8n-node-sub">append: row</span>
+                        <span class="node-state" data-role="node-state">Idle</span>
+                      </div>
+                    </div>
+
+                    <div class="flow-node n8n-node n8n-sq-node" data-step="4" data-node-kind="app">
+                      <div class="n8n-tile">
+                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
+                        <span class="n8n-exec-ring" aria-hidden="true"></span>
+                        <span class="n8n-node-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+                        </span>
+                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
+                      </div>
+                      <div class="n8n-caption">
+                        <span class="node-name">CRM</span>
+                        <span class="n8n-node-sub">create: deal</span>
+                        <span class="node-state" data-role="node-state">Idle</span>
+                      </div>
+                    </div>
+
+                    <div class="flow-node n8n-node n8n-sq-node" data-step="5" data-node-kind="done">
+                      <div class="n8n-tile">
+                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
+                        <span class="n8n-exec-ring" aria-hidden="true"></span>
+                        <span class="n8n-node-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                        </span>
+                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
+                      </div>
+                      <div class="n8n-caption">
+                        <span class="node-name">Sales Alert</span>
+                        <span class="n8n-node-sub">notify: team</span>
+                        <span class="node-state" data-role="node-state">Idle</span>
+                      </div>
+                    </div>
+
+                    <div class="n8n-subnodes-row" data-role="subnodes-row">
+                      <div class="n8n-circle-node" data-sub-node="0">
+                        <div class="n8n-circle-tile">
+                          <span class="n8n-circle-port" aria-hidden="true"></span>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+                        </div>
+                        <span class="n8n-circle-name">OpenAI Model</span>
+                        <span class="n8n-circle-sub">Scoring LLM</span>
+                      </div>
+                      <div class="n8n-circle-node" data-sub-node="1">
+                        <div class="n8n-circle-tile">
+                          <span class="n8n-circle-port" aria-hidden="true"></span>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                        </div>
+                        <span class="n8n-circle-name">Lead History</span>
+                        <span class="n8n-circle-sub">Memory</span>
+                      </div>
+                      <div class="n8n-circle-node" data-sub-node="2">
+                        <div class="n8n-circle-tile">
+                          <span class="n8n-circle-port" aria-hidden="true"></span>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        </div>
+                        <span class="n8n-circle-name">CRM Lookup</span>
+                        <span class="n8n-circle-sub">Tool</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demo-telemetry-bar" data-role="log" aria-live="polite">
+                Runs continuously while visible — simulating lead qualification, spreadsheet logging, CRM sync, and team alerts.
+              </div>
+            </article>
+
+            <!-- DEMO C -->
+            <article class="demo-panel" data-demo-id="demo-c">
+              <div class="demo-panel-header">
+                <div class="demo-heading-group">
+                  <p class="demo-kicker">Demo C · Fulfillment Simulation</p>
+                  <h3 class="demo-title">E-commerce Order Automation</h3>
+                </div>
+                <div class="demo-controls">
+                  <span class="demo-status-text" data-role="status">Auto-runs on view</span>
+                  <button type="button" class="btn btn-primary btn-sm" data-action="run">Pause</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-action="replay">Replay</button>
+                </div>
+              </div>
+
+              <div class="demo-progress-row">
+                <div class="demo-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Demo C E-commerce Order Automation progress">
+                  <div class="demo-progress-fill" data-role="progress-fill"></div>
+                </div>
+                <span class="demo-progress-label" data-role="progress-label">0 / 6 steps · 0%</span>
+              </div>
+
+              <div class="n8n-canvas-stage">
+                <div class="n8n-canvas-bar">
+                  <span class="n8n-canvas-label">n8n Workflow Canvas Simulation · Order Webhook → Fulfillment Sync</span>
+                  <span class="n8n-canvas-exec-state" data-role="canvas-state">Waiting for view</span>
+                </div>
+
+                <div class="n8n-canvas-viewport" data-role="canvas-viewport">
+                  <svg class="n8n-wires-svg" data-role="wires-svg" aria-hidden="true"></svg>
+
+                  <div class="demo-nodes-flow" data-role="nodes-flow">
+                    <div class="flow-node n8n-node n8n-sq-node is-trigger" data-step="0" data-node-kind="trigger">
+                      <div class="n8n-tile">
+                        <span class="n8n-trigger-bolt" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        </span>
+                        <span class="n8n-exec-ring" aria-hidden="true"></span>
+                        <span class="n8n-node-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                        </span>
+                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
+                      </div>
+                      <div class="n8n-caption">
+                        <span class="node-name">New Order</span>
+                        <span class="n8n-node-sub">POST · order</span>
+                        <span class="node-state" data-role="node-state">Idle</span>
+                      </div>
+                    </div>
+
+                    <div class="flow-node n8n-node n8n-sq-node" data-step="1" data-node-kind="webhook">
+                      <div class="n8n-tile">
+                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
+                        <span class="n8n-exec-ring" aria-hidden="true"></span>
+                        <span class="n8n-node-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </span>
+                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
+                      </div>
+                      <div class="n8n-caption">
+                        <span class="node-name">Order Verify</span>
+                        <span class="n8n-node-sub">check: items</span>
+                        <span class="node-state" data-role="node-state">Idle</span>
+                      </div>
+                    </div>
+
+                    <div class="flow-node n8n-node n8n-hub-node" data-step="2" data-node-kind="ai">
+                      <div class="n8n-hub-tile">
+                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
+                        <span class="n8n-exec-ring" aria-hidden="true"></span>
+                        <span class="n8n-node-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        </span>
+                        <span class="node-name">Customer Confirm</span>
+                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
+                        <div class="n8n-sub-ports" aria-hidden="true">
+                          <span class="n8n-sub-port" data-sub-port="0"><span class="n8n-sub-port-lbl">Template</span></span>
+                          <span class="n8n-sub-port" data-sub-port="1"><span class="n8n-sub-port-lbl">Order Log</span></span>
+                          <span class="n8n-sub-port" data-sub-port="2"><span class="n8n-sub-port-lbl">Stock API</span></span>
+                        </div>
+                      </div>
+                      <div class="n8n-caption">
+                        <span class="n8n-node-sub">receipt · ETA</span>
+                        <span class="node-state" data-role="node-state">Idle</span>
+                      </div>
+                    </div>
+
+                    <div class="flow-node n8n-node n8n-sq-node" data-step="3" data-node-kind="app">
+                      <div class="n8n-tile">
+                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
+                        <span class="n8n-exec-ring" aria-hidden="true"></span>
+                        <span class="n8n-node-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                        </span>
+                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
+                      </div>
+                      <div class="n8n-caption">
+                        <span class="node-name">Inventory Update</span>
+                        <span class="n8n-node-sub">sync: stock</span>
+                        <span class="node-state" data-role="node-state">Idle</span>
+                      </div>
+                    </div>
+
+                    <div class="flow-node n8n-node n8n-sq-node" data-step="4" data-node-kind="app">
+                      <div class="n8n-tile">
+                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
+                        <span class="n8n-exec-ring" aria-hidden="true"></span>
+                        <span class="n8n-node-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        </span>
+                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
+                      </div>
+                      <div class="n8n-caption">
+                        <span class="node-name">Admin Alert</span>
+                        <span class="n8n-node-sub">dispatch task</span>
+                        <span class="node-state" data-role="node-state">Idle</span>
+                      </div>
+                    </div>
+
+                    <div class="flow-node n8n-node n8n-sq-node" data-step="5" data-node-kind="done">
+                      <div class="n8n-tile">
+                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
+                        <span class="n8n-exec-ring" aria-hidden="true"></span>
+                        <span class="n8n-node-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                        </span>
+                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
+                      </div>
+                      <div class="n8n-caption">
+                        <span class="node-name">Completed</span>
+                        <span class="n8n-node-sub">status: done</span>
+                        <span class="node-state" data-role="node-state">Idle</span>
+                      </div>
+                    </div>
+
+                    <div class="n8n-subnodes-row" data-role="subnodes-row">
+                      <div class="n8n-circle-node" data-sub-node="0">
+                        <div class="n8n-circle-tile">
+                          <span class="n8n-circle-port" aria-hidden="true"></span>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        </div>
+                        <span class="n8n-circle-name">Gmail Draft</span>
+                        <span class="n8n-circle-sub">Receipt</span>
+                      </div>
+                      <div class="n8n-circle-node" data-sub-node="1">
+                        <div class="n8n-circle-tile">
+                          <span class="n8n-circle-port" aria-hidden="true"></span>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+                        </div>
+                        <span class="n8n-circle-name">Order Sheet</span>
+                        <span class="n8n-circle-sub">Log</span>
+                      </div>
+                      <div class="n8n-circle-node" data-sub-node="2">
+                        <div class="n8n-circle-tile">
+                          <span class="n8n-circle-port" aria-hidden="true"></span>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <span class="n8n-circle-name">SKU Check</span>
+                        <span class="n8n-circle-sub">Tool</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demo-telemetry-bar" data-role="log" aria-live="polite">
+                Runs continuously while visible — simulating order verification, customer confirmation, inventory sync, and admin alert.
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Business Problems I Solve -->
       <section id="about" class="section-block">
         <div class="container">
           <div class="section-header">
-            <p class="section-kicker">01. Operational Bottlenecks</p>
+            <p class="section-kicker">02. Operational Bottlenecks</p>
             <h2 class="section-title">Your Business Might Be Losing Customers Every Day.</h2>
             <p class="section-subtitle">
               Manual processes, delayed replies and missed follow-ups can silently cost your business time and opportunities.
@@ -219,12 +741,12 @@
         </div>
       </section>
 
-      <!-- 3. Automation Solutions -->
+      <!-- 4. Automation Solutions -->
       <section id="services" class="section-block">
         <div id="solutions" class="anchor-offset" aria-hidden="true"></div>
         <div class="container">
           <div class="section-header">
-            <p class="section-kicker">02. Automation Services</p>
+            <p class="section-kicker">03. Automation Services</p>
             <h2 class="section-title">One Smart Automation Can Change How Your Business Works.</h2>
             <p class="section-subtitle">
               Practical n8n and AI workflows built around your existing tools, customer channels, and daily operations.
@@ -393,528 +915,6 @@
               <button type="button" class="btn btn-outline btn-sm service-learn-btn" data-service-id="business-workflow-automation">
                 Learn More
               </button>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. Interactive Automation Workflow Demos -->
-      <section id="workflow" class="section-block">
-        <div class="container">
-          <div class="section-header">
-            <p class="section-kicker">03. Interactive Workflow Simulations</p>
-            <h2 class="section-title">See How Automation Actually Works.</h2>
-            <p class="section-subtitle">
-              Interactive n8n-style workflow canvas simulations showing how triggers, AI agents with model/memory/tool sub-nodes, and business apps execute step by step. These are visual demonstrations, not live client connections.
-            </p>
-          </div>
-
-          <div class="demos-stack">
-            <!-- DEMO A -->
-            <article class="demo-panel" data-demo-id="demo-a">
-              <div class="demo-panel-header">
-                <div class="demo-heading-group">
-                  <p class="demo-kicker">Demo A · Support Pipeline Simulation</p>
-                  <h3 class="demo-title">AI Customer Support</h3>
-                </div>
-                <div class="demo-controls">
-                  <span class="demo-status-text" data-role="status">Ready to run</span>
-                  <button type="button" class="btn btn-primary btn-sm" data-action="run">Run Workflow</button>
-                  <button type="button" class="btn btn-secondary btn-sm" data-action="replay">Replay</button>
-                </div>
-              </div>
-
-              <div class="demo-progress-row">
-                <div class="demo-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Demo A AI Customer Support progress">
-                  <div class="demo-progress-fill" data-role="progress-fill"></div>
-                </div>
-                <span class="demo-progress-label" data-role="progress-label">0 / 6 steps · 0%</span>
-              </div>
-
-              <div class="n8n-canvas-stage">
-                <div class="n8n-canvas-bar">
-                  <span class="n8n-canvas-label">n8n Workflow Canvas Simulation · Trigger → AI Agent Sub-Nodes → Delivery</span>
-                  <span class="n8n-canvas-exec-state" data-role="canvas-state">Canvas Standby</span>
-                </div>
-
-                <div class="n8n-canvas-viewport" data-role="canvas-viewport">
-                  <svg class="n8n-wires-svg" data-role="wires-svg" aria-hidden="true"></svg>
-
-                  <div class="demo-nodes-flow" data-role="nodes-flow">
-                    <div class="flow-node n8n-node n8n-sq-node is-trigger" data-step="0" data-node-kind="trigger">
-                      <div class="n8n-tile">
-                        <span class="n8n-trigger-bolt" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                        </span>
-                        <span class="n8n-exec-ring" aria-hidden="true"></span>
-                        <span class="n8n-node-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                        </span>
-                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
-                      </div>
-                      <div class="n8n-caption">
-                        <span class="node-name">Customer Message</span>
-                        <span class="n8n-node-sub">chat trigger</span>
-                        <span class="node-state" data-role="node-state">Idle</span>
-                      </div>
-                    </div>
-
-                    <div class="flow-node n8n-node n8n-sq-node" data-step="1" data-node-kind="webhook">
-                      <div class="n8n-tile">
-                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
-                        <span class="n8n-exec-ring" aria-hidden="true"></span>
-                        <span class="n8n-node-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                        </span>
-                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
-                      </div>
-                      <div class="n8n-caption">
-                        <span class="node-name">WhatsApp Trigger</span>
-                        <span class="n8n-node-sub">POST · webhook</span>
-                        <span class="node-state" data-role="node-state">Idle</span>
-                      </div>
-                    </div>
-
-                    <div class="flow-node n8n-node n8n-hub-node" data-step="2" data-node-kind="ai">
-                      <div class="n8n-hub-tile">
-                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
-                        <span class="n8n-exec-ring" aria-hidden="true"></span>
-                        <span class="n8n-node-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M9 2v2M9 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>
-                        </span>
-                        <span class="node-name">AI Agent</span>
-                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
-                        <div class="n8n-sub-ports" aria-hidden="true">
-                          <span class="n8n-sub-port" data-sub-port="0"><span class="n8n-sub-port-lbl">Chat Model*</span></span>
-                          <span class="n8n-sub-port" data-sub-port="1"><span class="n8n-sub-port-lbl">Memory</span></span>
-                          <span class="n8n-sub-port" data-sub-port="2"><span class="n8n-sub-port-lbl">Tool*</span></span>
-                        </div>
-                      </div>
-                      <div class="n8n-caption">
-                        <span class="n8n-node-sub">agent · tools</span>
-                        <span class="node-state" data-role="node-state">Idle</span>
-                      </div>
-                    </div>
-
-                    <div class="flow-node n8n-node n8n-sq-node" data-step="3" data-node-kind="ai">
-                      <div class="n8n-tile">
-                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
-                        <span class="n8n-exec-ring" aria-hidden="true"></span>
-                        <span class="n8n-node-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                        </span>
-                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
-                      </div>
-                      <div class="n8n-caption">
-                        <span class="node-name">Understand Intent</span>
-                        <span class="n8n-node-sub">router · intent</span>
-                        <span class="node-state" data-role="node-state">Idle</span>
-                      </div>
-                    </div>
-
-                    <div class="flow-node n8n-node n8n-sq-node" data-step="4" data-node-kind="app">
-                      <div class="n8n-tile">
-                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
-                        <span class="n8n-exec-ring" aria-hidden="true"></span>
-                        <span class="n8n-node-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                        </span>
-                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
-                      </div>
-                      <div class="n8n-caption">
-                        <span class="node-name">Generate Response</span>
-                        <span class="n8n-node-sub">draft reply</span>
-                        <span class="node-state" data-role="node-state">Idle</span>
-                      </div>
-                    </div>
-
-                    <div class="flow-node n8n-node n8n-sq-node" data-step="5" data-node-kind="done">
-                      <div class="n8n-tile">
-                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
-                        <span class="n8n-exec-ring" aria-hidden="true"></span>
-                        <span class="n8n-node-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-                        </span>
-                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
-                      </div>
-                      <div class="n8n-caption">
-                        <span class="node-name">Customer Reply</span>
-                        <span class="n8n-node-sub">send message</span>
-                        <span class="node-state" data-role="node-state">Idle</span>
-                      </div>
-                    </div>
-
-                    <div class="n8n-subnodes-row" data-role="subnodes-row">
-                      <div class="n8n-circle-node" data-sub-node="0">
-                        <div class="n8n-circle-tile">
-                          <span class="n8n-circle-port" aria-hidden="true"></span>
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-                        </div>
-                        <span class="n8n-circle-name">OpenAI / Gemini</span>
-                        <span class="n8n-circle-sub">Model</span>
-                      </div>
-                      <div class="n8n-circle-node" data-sub-node="1">
-                        <div class="n8n-circle-tile">
-                          <span class="n8n-circle-port" aria-hidden="true"></span>
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
-                        </div>
-                        <span class="n8n-circle-name">Memory</span>
-                        <span class="n8n-circle-sub">Session</span>
-                      </div>
-                      <div class="n8n-circle-node" data-sub-node="2">
-                        <div class="n8n-circle-tile">
-                          <span class="n8n-circle-port" aria-hidden="true"></span>
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
-                        </div>
-                        <span class="n8n-circle-name">FAQ Knowledge</span>
-                        <span class="n8n-circle-sub">Tool</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="demo-telemetry-bar" data-role="log" aria-live="polite">
-                Click "Run Workflow" to simulate an incoming WhatsApp customer question processed by an AI Agent.
-              </div>
-            </article>
-
-            <!-- DEMO B -->
-            <article class="demo-panel" data-demo-id="demo-b">
-              <div class="demo-panel-header">
-                <div class="demo-heading-group">
-                  <p class="demo-kicker">Demo B · Sales Intake Simulation</p>
-                  <h3 class="demo-title">Automated Lead Generation</h3>
-                </div>
-                <div class="demo-controls">
-                  <span class="demo-status-text" data-role="status">Ready to run</span>
-                  <button type="button" class="btn btn-primary btn-sm" data-action="run">Run Workflow</button>
-                  <button type="button" class="btn btn-secondary btn-sm" data-action="replay">Replay</button>
-                </div>
-              </div>
-
-              <div class="demo-progress-row">
-                <div class="demo-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Demo B Automated Lead Generation progress">
-                  <div class="demo-progress-fill" data-role="progress-fill"></div>
-                </div>
-                <span class="demo-progress-label" data-role="progress-label">0 / 6 steps · 0%</span>
-              </div>
-
-              <div class="n8n-canvas-stage">
-                <div class="n8n-canvas-bar">
-                  <span class="n8n-canvas-label">n8n Workflow Canvas Simulation · Form Trigger → AI Qualification → CRM</span>
-                  <span class="n8n-canvas-exec-state" data-role="canvas-state">Canvas Standby</span>
-                </div>
-
-                <div class="n8n-canvas-viewport" data-role="canvas-viewport">
-                  <svg class="n8n-wires-svg" data-role="wires-svg" aria-hidden="true"></svg>
-
-                  <div class="demo-nodes-flow" data-role="nodes-flow">
-                    <div class="flow-node n8n-node n8n-sq-node is-trigger" data-step="0" data-node-kind="trigger">
-                      <div class="n8n-tile">
-                        <span class="n8n-trigger-bolt" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                        </span>
-                        <span class="n8n-exec-ring" aria-hidden="true"></span>
-                        <span class="n8n-node-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg>
-                        </span>
-                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
-                      </div>
-                      <div class="n8n-caption">
-                        <span class="node-name">Website Form</span>
-                        <span class="n8n-node-sub">form trigger</span>
-                        <span class="node-state" data-role="node-state">Idle</span>
-                      </div>
-                    </div>
-
-                    <div class="flow-node n8n-node n8n-sq-node" data-step="1" data-node-kind="webhook">
-                      <div class="n8n-tile">
-                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
-                        <span class="n8n-exec-ring" aria-hidden="true"></span>
-                        <span class="n8n-node-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                        </span>
-                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
-                      </div>
-                      <div class="n8n-caption">
-                        <span class="node-name">Lead Captured</span>
-                        <span class="n8n-node-sub">manual · parse</span>
-                        <span class="node-state" data-role="node-state">Idle</span>
-                      </div>
-                    </div>
-
-                    <div class="flow-node n8n-node n8n-hub-node" data-step="2" data-node-kind="ai">
-                      <div class="n8n-hub-tile">
-                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
-                        <span class="n8n-exec-ring" aria-hidden="true"></span>
-                        <span class="n8n-node-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-                        </span>
-                        <span class="node-name">AI Qualification</span>
-                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
-                        <div class="n8n-sub-ports" aria-hidden="true">
-                          <span class="n8n-sub-port" data-sub-port="0"><span class="n8n-sub-port-lbl">Chat Model*</span></span>
-                          <span class="n8n-sub-port" data-sub-port="1"><span class="n8n-sub-port-lbl">Memory</span></span>
-                          <span class="n8n-sub-port" data-sub-port="2"><span class="n8n-sub-port-lbl">Tool*</span></span>
-                        </div>
-                      </div>
-                      <div class="n8n-caption">
-                        <span class="n8n-node-sub">lead scoring</span>
-                        <span class="node-state" data-role="node-state">Idle</span>
-                      </div>
-                    </div>
-
-                    <div class="flow-node n8n-node n8n-sq-node" data-step="3" data-node-kind="app">
-                      <div class="n8n-tile">
-                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
-                        <span class="n8n-exec-ring" aria-hidden="true"></span>
-                        <span class="n8n-node-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
-                        </span>
-                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
-                      </div>
-                      <div class="n8n-caption">
-                        <span class="node-name">Google Sheets</span>
-                        <span class="n8n-node-sub">append: row</span>
-                        <span class="node-state" data-role="node-state">Idle</span>
-                      </div>
-                    </div>
-
-                    <div class="flow-node n8n-node n8n-sq-node" data-step="4" data-node-kind="app">
-                      <div class="n8n-tile">
-                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
-                        <span class="n8n-exec-ring" aria-hidden="true"></span>
-                        <span class="n8n-node-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
-                        </span>
-                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
-                      </div>
-                      <div class="n8n-caption">
-                        <span class="node-name">CRM</span>
-                        <span class="n8n-node-sub">create: deal</span>
-                        <span class="node-state" data-role="node-state">Idle</span>
-                      </div>
-                    </div>
-
-                    <div class="flow-node n8n-node n8n-sq-node" data-step="5" data-node-kind="done">
-                      <div class="n8n-tile">
-                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
-                        <span class="n8n-exec-ring" aria-hidden="true"></span>
-                        <span class="n8n-node-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-                        </span>
-                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
-                      </div>
-                      <div class="n8n-caption">
-                        <span class="node-name">Sales Alert</span>
-                        <span class="n8n-node-sub">notify: team</span>
-                        <span class="node-state" data-role="node-state">Idle</span>
-                      </div>
-                    </div>
-
-                    <div class="n8n-subnodes-row" data-role="subnodes-row">
-                      <div class="n8n-circle-node" data-sub-node="0">
-                        <div class="n8n-circle-tile">
-                          <span class="n8n-circle-port" aria-hidden="true"></span>
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
-                        </div>
-                        <span class="n8n-circle-name">OpenAI Model</span>
-                        <span class="n8n-circle-sub">Scoring LLM</span>
-                      </div>
-                      <div class="n8n-circle-node" data-sub-node="1">
-                        <div class="n8n-circle-tile">
-                          <span class="n8n-circle-port" aria-hidden="true"></span>
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-                        </div>
-                        <span class="n8n-circle-name">Lead History</span>
-                        <span class="n8n-circle-sub">Memory</span>
-                      </div>
-                      <div class="n8n-circle-node" data-sub-node="2">
-                        <div class="n8n-circle-tile">
-                          <span class="n8n-circle-port" aria-hidden="true"></span>
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                        </div>
-                        <span class="n8n-circle-name">CRM Lookup</span>
-                        <span class="n8n-circle-sub">Tool</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="demo-telemetry-bar" data-role="log" aria-live="polite">
-                Click "Run Workflow" to simulate lead qualification, spreadsheet logging, CRM sync, and team alerts.
-              </div>
-            </article>
-
-            <!-- DEMO C -->
-            <article class="demo-panel" data-demo-id="demo-c">
-              <div class="demo-panel-header">
-                <div class="demo-heading-group">
-                  <p class="demo-kicker">Demo C · Fulfillment Simulation</p>
-                  <h3 class="demo-title">E-commerce Order Automation</h3>
-                </div>
-                <div class="demo-controls">
-                  <span class="demo-status-text" data-role="status">Ready to run</span>
-                  <button type="button" class="btn btn-primary btn-sm" data-action="run">Run Workflow</button>
-                  <button type="button" class="btn btn-secondary btn-sm" data-action="replay">Replay</button>
-                </div>
-              </div>
-
-              <div class="demo-progress-row">
-                <div class="demo-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Demo C E-commerce Order Automation progress">
-                  <div class="demo-progress-fill" data-role="progress-fill"></div>
-                </div>
-                <span class="demo-progress-label" data-role="progress-label">0 / 6 steps · 0%</span>
-              </div>
-
-              <div class="n8n-canvas-stage">
-                <div class="n8n-canvas-bar">
-                  <span class="n8n-canvas-label">n8n Workflow Canvas Simulation · Order Webhook → Fulfillment Sync</span>
-                  <span class="n8n-canvas-exec-state" data-role="canvas-state">Canvas Standby</span>
-                </div>
-
-                <div class="n8n-canvas-viewport" data-role="canvas-viewport">
-                  <svg class="n8n-wires-svg" data-role="wires-svg" aria-hidden="true"></svg>
-
-                  <div class="demo-nodes-flow" data-role="nodes-flow">
-                    <div class="flow-node n8n-node n8n-sq-node is-trigger" data-step="0" data-node-kind="trigger">
-                      <div class="n8n-tile">
-                        <span class="n8n-trigger-bolt" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                        </span>
-                        <span class="n8n-exec-ring" aria-hidden="true"></span>
-                        <span class="n8n-node-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
-                        </span>
-                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
-                      </div>
-                      <div class="n8n-caption">
-                        <span class="node-name">New Order</span>
-                        <span class="n8n-node-sub">POST · order</span>
-                        <span class="node-state" data-role="node-state">Idle</span>
-                      </div>
-                    </div>
-
-                    <div class="flow-node n8n-node n8n-sq-node" data-step="1" data-node-kind="webhook">
-                      <div class="n8n-tile">
-                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
-                        <span class="n8n-exec-ring" aria-hidden="true"></span>
-                        <span class="n8n-node-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                        </span>
-                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
-                      </div>
-                      <div class="n8n-caption">
-                        <span class="node-name">Order Verify</span>
-                        <span class="n8n-node-sub">check: items</span>
-                        <span class="node-state" data-role="node-state">Idle</span>
-                      </div>
-                    </div>
-
-                    <div class="flow-node n8n-node n8n-hub-node" data-step="2" data-node-kind="ai">
-                      <div class="n8n-hub-tile">
-                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
-                        <span class="n8n-exec-ring" aria-hidden="true"></span>
-                        <span class="n8n-node-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                        </span>
-                        <span class="node-name">Customer Confirm</span>
-                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
-                        <div class="n8n-sub-ports" aria-hidden="true">
-                          <span class="n8n-sub-port" data-sub-port="0"><span class="n8n-sub-port-lbl">Template</span></span>
-                          <span class="n8n-sub-port" data-sub-port="1"><span class="n8n-sub-port-lbl">Order Log</span></span>
-                          <span class="n8n-sub-port" data-sub-port="2"><span class="n8n-sub-port-lbl">Stock API</span></span>
-                        </div>
-                      </div>
-                      <div class="n8n-caption">
-                        <span class="n8n-node-sub">receipt · ETA</span>
-                        <span class="node-state" data-role="node-state">Idle</span>
-                      </div>
-                    </div>
-
-                    <div class="flow-node n8n-node n8n-sq-node" data-step="3" data-node-kind="app">
-                      <div class="n8n-tile">
-                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
-                        <span class="n8n-exec-ring" aria-hidden="true"></span>
-                        <span class="n8n-node-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-                        </span>
-                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
-                      </div>
-                      <div class="n8n-caption">
-                        <span class="node-name">Inventory Update</span>
-                        <span class="n8n-node-sub">sync: stock</span>
-                        <span class="node-state" data-role="node-state">Idle</span>
-                      </div>
-                    </div>
-
-                    <div class="flow-node n8n-node n8n-sq-node" data-step="4" data-node-kind="app">
-                      <div class="n8n-tile">
-                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
-                        <span class="n8n-exec-ring" aria-hidden="true"></span>
-                        <span class="n8n-node-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                        </span>
-                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
-                      </div>
-                      <div class="n8n-caption">
-                        <span class="node-name">Admin Alert</span>
-                        <span class="n8n-node-sub">dispatch task</span>
-                        <span class="node-state" data-role="node-state">Idle</span>
-                      </div>
-                    </div>
-
-                    <div class="flow-node n8n-node n8n-sq-node" data-step="5" data-node-kind="done">
-                      <div class="n8n-tile">
-                        <span class="n8n-port n8n-port-in" aria-hidden="true"></span>
-                        <span class="n8n-exec-ring" aria-hidden="true"></span>
-                        <span class="n8n-node-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
-                        </span>
-                        <span class="n8n-port n8n-port-out" aria-hidden="true"></span>
-                      </div>
-                      <div class="n8n-caption">
-                        <span class="node-name">Completed</span>
-                        <span class="n8n-node-sub">status: done</span>
-                        <span class="node-state" data-role="node-state">Idle</span>
-                      </div>
-                    </div>
-
-                    <div class="n8n-subnodes-row" data-role="subnodes-row">
-                      <div class="n8n-circle-node" data-sub-node="0">
-                        <div class="n8n-circle-tile">
-                          <span class="n8n-circle-port" aria-hidden="true"></span>
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                        </div>
-                        <span class="n8n-circle-name">Gmail Draft</span>
-                        <span class="n8n-circle-sub">Receipt</span>
-                      </div>
-                      <div class="n8n-circle-node" data-sub-node="1">
-                        <div class="n8n-circle-tile">
-                          <span class="n8n-circle-port" aria-hidden="true"></span>
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
-                        </div>
-                        <span class="n8n-circle-name">Order Sheet</span>
-                        <span class="n8n-circle-sub">Log</span>
-                      </div>
-                      <div class="n8n-circle-node" data-sub-node="2">
-                        <div class="n8n-circle-tile">
-                          <span class="n8n-circle-port" aria-hidden="true"></span>
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                        </div>
-                        <span class="n8n-circle-name">SKU Check</span>
-                        <span class="n8n-circle-sub">Tool</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="demo-telemetry-bar" data-role="log" aria-live="polite">
-                Click "Run Workflow" to simulate order verification, customer confirmation, inventory sync, and admin alert.
-              </div>
             </article>
           </div>
         </div>

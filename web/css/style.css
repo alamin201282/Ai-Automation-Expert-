@@ -405,7 +405,11 @@ input {
    ========================================================================== */
 
 .hero-section {
-  padding: 72px 0 88px;
+  padding: 58px 0 46px;
+}
+
+.workflow-section.section-block {
+  padding-top: 32px;
 }
 
 .hero-grid {
@@ -800,6 +804,10 @@ input {
 
 .demo-panel.is-completed .demo-status-text {
   color: var(--accent-emerald);
+}
+
+.demo-panel.is-paused .demo-status-text {
+  color: #fbbf24;
 }
 
 .demo-progress-row {
@@ -2135,7 +2143,11 @@ input {
   }
 
   .hero-section {
-    padding: 24px 0 44px;
+    padding: 24px 0 24px;
+  }
+
+  .workflow-section.section-block {
+    padding-top: 22px;
   }
 
   .hero-grid {
